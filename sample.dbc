@@ -1,0 +1,98 @@
+VERSION ""
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: Node1 Node2 Node3
+
+BO_ 100 EngineData: 8 Node1
+ SG_ EngineSpeed : 0|16@1+ (1,0) [0|8000] "rpm" Node2
+ SG_ EngineTemp : 16|8@0- (1,-40) [-40|215] "degC" Node2
+
+CM_ BO_ 100 "Engine performance data";
+CM_ SG_ 100 EngineSpeed "Engine speed in RPM";
+CM_ SG_ 100 EngineTemp "Engine coolant temperature";
+
+BO_ 101 TransmissionData: 8 Node1
+ SG_ GearPosition : 0|8@1+ (1,0) [0|6] "gear" Node2
+ SG_ TransmissionTemp : 8|8@1+ (1,-40) [-40|215] "degC" Node2
+
+BO_ 102 BrakeStatus: 8 Node1
+ SG_ BrakePedalPos : 0|8@1+ (0.5,0) [0|100] "%" Node2
+ SG_ AbsActive : 8|1@1+ (1,0) [0|1] "bool" Node2
+
+BO_ 103 SteeringData: 8 Node1
+ SG_ SteeringAngle : 0|16@1- (0.1,0) [-720|720] "deg" Node2
+ SG_ SteeringSpeed : 16|16@1+ (1,0) [0|1000] "deg/s" Node2
+
+BO_ 104 WheelSpeeds: 8 Node1
+ SG_ WheelSpeedFL : 0|16@1+ (0.01,0) [0|300] "km/h" Node2
+ SG_ WheelSpeedFR : 16|16@1+ (0.01,0) [0|300] "km/h" Node2
+ SG_ WheelSpeedRL : 32|16@1+ (0.01,0) [0|300] "km/h" Node2
+ SG_ WheelSpeedRR : 48|16@1+ (0.01,0) [0|300] "km/h" Node2
+
+BO_ 105 BatteryInfo: 8 Node2
+ SG_ BatteryVoltage : 0|16@1+ (0.1,0) [0|20] "V" Node2
+ SG_ BatteryCurrent : 16|16@1- (0.1,0) [-500|500] "A" Node2
+
+BO_ 106 ClimateControl: 8 Node2
+ SG_ CabinTemp : 0|8@1+ (0.5,-40) [-40|80] "degC" Node2
+ SG_ FanSpeed : 8|8@1- (1,0) [0|10] "level" Node2
+
+BO_ 107 BodyControl: 8 Node2
+ SG_ DoorStatusFL : 0|1@1+ (1,0) [0|1] "bool" Node2
+ SG_ DoorStatusFR : 1|1@1+ (1,0) [0|1] "bool" Node2
+ SG_ TurnSignal : 2|2@1+ (1,0) [0|3] "enum" Node2
+
+BO_ 108 MediaControl: 8 Node3
+ SG_ Volume : 0|8@1+ (1,0) [0|100] "%" Node2
+ SG_ CurrentTrack : 8|16@1+ (1,0) [0|9999] "track" Node2
+
+BO_ 109 NavigationData: 8 Node3
+ SG_ Latitude : 0|32@1- (0.000001,0) [-90|90] "deg" Node2
+ SG_ Longitude : 32|32@1- (0.000001,0) [-180|180] "deg" Node2
+
+BO_ 110 Diagnostics: 8 Node3
+ SG_ SystemFaultCode : 0|16@1+ (1,0) [0|65535] "code" Node2
+ SG_ MaintenanceReq : 16|1@1+ (1,0) [0|1] "bool" Node2
+
+CM_ BO_ 101 "Transmission status and diagnostics";
+CM_ SG_ 101 GearPosition "Current gear selection (0=Neutral, 1-6=Gears)";
+CM_ BO_ 102 "Brake pedal and ABS information";
+CM_ BO_ 103 "Steering wheel angle and rotation speed";
+CM_ BO_ 104 "Individual wheel speeds";
+CM_ BO_ 105 "12V Battery status";
+CM_ BO_ 106 "HVAC and cabin climate control";
+CM_ BO_ 107 "Doors, locks, and turn signals";
+CM_ BO_ 108 "Infotainment and media playback";
+CM_ BO_ 109 "GPS coordinates";
+CM_ BO_ 110 "Vehicle diagnostic codes and alerts";
